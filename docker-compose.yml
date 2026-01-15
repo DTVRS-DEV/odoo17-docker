@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    restart: always
+    ports:
+      - "8075:8069"
+    volumes:
+      - /opt/odoo-docker/odoo17/source:/opt/odoo
+      - /opt/odoo-docker/odoo17/custom_addons:/mnt/extra-addons
+      - /opt/odoo-docker/odoo17/config:/etc/odoo
+      - /opt/odoo-docker/odoo17/data:/var/lib/odoo
+
+volumes:
+  db-data:
